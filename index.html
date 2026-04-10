@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SealSeek 电商AI智能体 - 全域增长智能大脑</title>
+  <link rel="stylesheet" href="https://unpkg.com/element-plus@2.6.1/dist/index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* SealSeek 电商AI智能体系统 - 全局样式 */
+
+    :root {
+      /* 品牌色 */
+      --primary-color: #6366f1;
+      --primary-light: #818cf8;
+      --primary-dark: #4f46e5;
+      --primary-gradient: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+      
+      /* 功能色 */
+      --success-color: #10b981;
+      --warning-color: #f59e0b;
+      --danger-color: #ef4444;
+      --info-color: #3b82f6;
+      
+      /* 背景色 */
+      --bg-dark: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --bg-light: #f8fafc;
+      
+      /* 文字色 */
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-dark: #1e293b;
+      
+      /* 边框 */
+      --border-color: #334155;
+      --border-radius: 16px;
+      --border-radius-sm: 8px;
+      
+      /* 阴影 */
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 背景动画 */
+    .app-container {
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .app-container::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(ellipse at 20% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .app-container > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* 头部导航 */
+    .header {
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-gradient);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .logo-text h1 {
+      font-size: 24px;
+      font-weight: 700;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo-text p {
+      font-size: 12px;
+      color: var(--text-secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-tab {
+      padding: 12px 24px;
+      border-radius: var(--border-radius-sm);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .nav-tab:hover {
+      color: var(--text-primary);
+      background: rgba(99, 102, 241, 0.1);
+    }
+
+    .nav-tab.active {
+      color: var(--text-primary);
+      background: rgba(99, 102, 241, 0.2);
+      border-color: rgba(99, 102, 241, 0.3);
+    }
+
+    /* 主内容区 */
+    .main-content {
+      padding: 48px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* 英雄区 */
+    .hero-section {
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    .hero-section h2 {
+      font-size: 48px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-section h2 span {
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-section p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      margin-top: 60px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 42px;
+      font-weight: 800;
+      background: var(--primary-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    /* 模块卡片 */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .module-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--primary-gradient);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .module-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(99, 102, 241, 0.5);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .module-card:hover::before {
+      opacity: 1;
+    }
+
+    .module-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      margin-bottom: 24px;
+    }
+
+    .module-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .module-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .module-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      padding: 6px 14px;
+      background: rgba(99, 102, 241, 0.15);
+      border-radius: 20px;
+      font-size: 12px;
+      color: var(--primary-light);
+    }
+
+    /* 模块详情面板 */
+    .module-detail {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      margin-top: 48px;
+    }
+
+    .detail-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .detail-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .detail-desc {
+      font-size: 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+    }
+
+    .back-btn {
+      padding: 12px 24px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 200;
+      pointer-events: auto !important;
+    }
+
+    .back-btn:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-light);
+    }
+
+    /* 智能体列表 */
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .agent-card {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 28px;
+      transition: all 0.3s ease;
+    }
+
+    .agent-card:hover {
+      border-color: rgba(99, 102, 241, 0.4);
+      background: rgba(30, 41, 59, 0.8);
+    }
+
+    .agent-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+
+    .agent-name {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .agent-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .agent-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+    }
+
+    .agent-card:hover {
+      border-color: var(--primary-color);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .agent-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 16px;
+    }
+
+    .agent-name {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+    }
+
+    .agent-btn {
+      width: 100%;
+      padding: 14px 24px;
+      background: var(--primary-gradient);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .agent-btn:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .agent-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* SOP流程 */
+    .sop-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .sop-step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      min-width: 48px;
+      background: var(--primary-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: var(--shadow-glow);
+    }
+
+    .step-content {
+      flex: 1;
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+    }
+
+    .step-content h4 {
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .step-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .step-tags span {
+      padding: 4px 12px;
+      background: rgba(16, 185, 129, 0.15);
+      border-radius: 16px;
+      font-size: 12px;
+      color: var(--success-color);
+    }
+
+    /* 四大榜单 */
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .ranking-card {
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+    }
+
+    .ranking-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ranking-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ranking-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .ranking-weight {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .weight-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .weight-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .weight-tags span {
+      padding: 4px 10px;
+      background: rgba(99, 102, 241, 0.1);
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* 工作台 */
+    .workspace-panel {
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      margin-top: 32px;
+      position: relative;
+      z-index: 50;
+    }
+
+    .workspace-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 100;
+    }
+
+    .workspace-header .back-btn {
+      position: relative;
+      z-index: 101;
+      pointer-events: auto !important;
+    }
+
+    .workspace-header h3 {
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .upload-area {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 48px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .upload-area:hover {
+      border-color: var(--primary-color);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .agent-workspace {
+      background: rgba(15, 23, 42, 0.5);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .agent-workspace-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .agent-workspace-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .workspace-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .form-group input,
+    .form-group select {
+      padding: 12px 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      padding: 14px 28px;
+      background: var(--primary-gradient);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      color: white;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-glow);
+    }
+
+    .btn-secondary {
+      padding: 14px 28px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary-color);
+      color: var(--primary-light);
+    }
+
+    .analysis-result {
+      margin-top: 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .result-card {
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .result-card.green {
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .result-card.blue {
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .result-card.orange {
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+
+    .result-card.pink {
+      background: rgba(236, 72, 153, 0.1);
+      border: 1px solid rgba(236, 72, 153, 0.3);
+    }
+
+    .result-value {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .result-card.green .result-value { color: #10b981; }
+    .result-card.blue .result-value { color: #6366f1; }
+    .result-card.orange .result-value { color: #f59e0b; }
+    .result-card.pink .result-value { color: #ec4899; }
+
+    .result-label {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .insight-box {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(30, 41, 59, 0.5);
+      border-radius: 8px;
+    }
+
+    .insight-box h5 {
+      margin-bottom: 12px;
+    }
+
+    .insight-box p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* 弹窗 */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 90%;
+    }
+
+    .modal h3 {
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    .modal ol {
+      padding-left: 20px;
+      line-height: 2;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      justify-content: flex-end;
+    }
+
+    /* 拖拽上传区域 */
+    .upload-drop-zone {
+      border: 2px dashed var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin: 20px 0;
+    }
+
+    .upload-drop-zone:hover {
+      border-color: var(--primary-color);
+      background: rgba(99, 102, 241, 0.05);
+    }
+
+    .upload-drop-zone.dragover {
+      border-color: var(--success-color);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .drop-icon {
+      font-size: 48px;
+      margin-bottom: 12px;
+    }
+
+    .selected-file {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: rgba(99, 102, 241, 0.1);
+      border: 1px solid rgba(99, 102, 241, 0.3);
+      border-radius: var(--border-radius-sm);
+      margin-top: 16px;
+    }
+
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .file-icon {
+      font-size: 24px;
+    }
+
+    #upload-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* 加载动画 */
+    .loading-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .loading-dots span {
+      width: 10px;
+      height: 10px;
+      background: var(--primary-color);
+      border-radius: 50%;
+      animation: bounce 1.4s infinite ease-in-out both;
+    }
+
+    .loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+    .loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+
+    /* 隐藏 */
+    .hidden {
+      display: none;
+    }
+
+    /* 动画 */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.5s ease forwards;
+    }
+
+    /* 滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-color);
+    }
+
+    /* 响应式 */
+    @media (max-width: 768px) {
+      .header {
+        padding: 16px 24px;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .nav-tabs {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .main-content {
+        padding: 24px;
+      }
+
+      .hero-section {
+        padding: 40px 0;
+      }
+
+      .hero-section h2 {
+        font-size: 32px;
+      }
+
+      .stats {
+        flex-direction: column;
+        gap: 32px;
+      }
+
+      .module-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-container">
+    <!-- 头部导航 -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🚀</div>
+        <div class="logo-text">
+          <h1>SealSeek</h1>
+          <p>全域增长智能大脑</p>
+        </div>
+      </div>
+      <nav class="nav-tabs">
+        <button class="nav-tab active" data-tab="home">🏠 首页</button>
+        <button class="nav-tab" data-tab="market">🔍 市场选款</button>
+        <button class="nav-tab" data-tab="research">📊 需求调研</button>
+        <button class="nav-tab" data-tab="visual">🎨 视觉营销</button>
+        <button class="nav-tab" data-tab="operations">⚙️ 日常运营</button>
+      </nav>
+    </header>
+
+    <!-- 主内容 -->
+    <main class="main-content">
+      <!-- 首页概览 -->
+      <div id="home" class="tab-content fade-in">
+        <section class="hero-section">
+          <h2>AI赋能经营决策<br><span>数据驱动全域增长</span></h2>
+          <p>
+            依托16个专项智能体协同矩阵，SealSeek贯通市场选款、需求调研、视觉营销、日常运营全链路。
+            通过AI技术将依赖经验、创意和大量人力的运营环节标准化、自动化、智能化。
+          </p>
+          
+          <div class="stats">
+            <div class="stat-item">
+              <div class="stat-number">16+</div>
+              <div class="stat-label">专项智能体</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">4</div>
+              <div class="stat-label">核心模块</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">复用循环</div>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="section-title">核心模块</h3>
+          <p class="section-subtitle">
+            电商运营SOP流程化智能体系统 — 全维度标准化拆解，模块化智能体执行
+          </p>
+          
+          <div class="module-grid">
+            <div class="module-card" data-module="market">
+              <div class="module-icon" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);">🔍</div>
+              <div class="module-title">市场选款</div>
+              <div class="module-desc">寻找蓝海商品池，发掘趋势机会。通过市场排行榜数据分析，识别高增长潜力的细分赛道。</div>
+              <div class="module-tags">
+                <span class="tag">蓝海探测</span>
+                <span class="tag">关键词分析</span>
+                <span class="tag">趋势洞察</span>
+                <span class="tag">竞品监控</span>
+              </div>
+            </div>
+
+            <div class="module-card" data-module="research">
+              <div class="module-icon" style="background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%);">📊</div>
+              <div class="module-title">需求调研</div>
+              <div class="module-desc">深度洞察用户核心诉求，分析用户搜索行为和购买决策链路。</div>
+              <div class="module-tags">
+                <span class="tag">用户画像</span>
+                <span class="tag">需求分析</span>
+                <span class="tag">满意度调研</span>
+                <span class="tag">竞品对比</span>
+              </div>
+            </div>
+
+            <div class="module-card" data-module="visual">
+              <div class="module-icon" style="background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);">🎨</div>
+              <div class="module-title">视觉营销</div>
+              <div class="module-desc">智能生成高转化视觉内容，覆盖主图、详情页、短视频等全场景。</div>
+              <div class="module-tags">
+                <span class="tag">主图设计</span>
+                <span class="tag">详情页</span>
+                <span class="tag">视频脚本</span>
+                <span class="tag">种草文案</span>
+              </div>
+            </div>
+
+            <div class="module-card" data-module="operations">
+              <div class="module-icon" style="background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);">⚙️</div>
+              <div class="module-title">日常运营</div>
+              <div class="module-desc">优化全域运营及推广策略，实现从洞察到执行再到优化的完整闭环。</div>
+              <div class="module-tags">
+                <span class="tag">推广策略</span>
+                <span class="tag">活动策划</span>
+                <span class="tag">客服话术</span>
+                <span class="tag">数据复盘</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 市场选款模块 -->
+      <div id="market" class="tab-content hidden"></div>
+
+      <!-- 需求调研模块 -->
+      <div id="research" class="tab-content hidden"></div>
+
+      <!-- 视觉营销模块 -->
+      <div id="visual" class="tab-content hidden"></div>
+
+      <!-- 日常运营模块 -->
+      <div id="operations" class="tab-content hidden"></div>
+    </main>
+
+    <!-- 使用提示弹窗 -->
+    <div id="modal" class="modal-overlay hidden">
+      <div class="modal" style="max-width: 550px;">
+        <h3>📁 上传数据文件</h3>
+        
+        <!-- 隐藏的文件输入框 -->
+        <input type="file" id="file-input" accept=".xlsx,.xls,.csv" style="display: none;" onchange="handleFileSelect(event)">
+        
+        <!-- 拖拽上传区域 -->
+        <div id="drop-zone" class="upload-drop-zone" onclick="document.getElementById('file-input').click()">
+          <div class="drop-icon">📂</div>
+          <p>点击选择文件 或 拖拽文件到此处</p>
+          <p style="margin-top: 8px; font-size: 12px; color: var(--text-secondary);">
+            支持 .xlsx, .xls, .csv 格式
+          </p>
+        </div>
+        
+        <!-- 已选择文件显示 -->
+        <div id="selected-file" class="selected-file hidden">
+          <div class="file-info">
+            <span class="file-icon">📄</span>
+            <span id="file-name">未选择文件</span>
+          </div>
+          <button class="btn-secondary" onclick="clearFile()" style="padding: 8px 16px; font-size: 12px;">清除</button>
+        </div>
+        
+        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 24px 0;">
+        
+        <h4 style="font-size: 16px; margin-bottom: 16px;">📋 数据获取步骤</h4>
+        <ol style="line-height: 2; padding-left: 20px; color: var(--text-secondary);">
+          <li>登录淘宝天猫 <strong style="color: var(--text-primary);">生意参谋</strong></li>
+          <li>进入 <strong style="color: var(--text-primary);">市场 - 市场排行</strong></li>
+          <li>选择目标<strong style="color: var(--text-primary);">三级类目</strong>，开启<strong style="color: var(--text-primary);">趋势分析</strong></li>
+          <li>连续采集 <strong style="color: var(--text-primary);">4周</strong> 数据</li>
+          <li>安装 <strong style="color: var(--text-primary);">观数插件</strong> (guanshu.top) 导出Excel</li>
+        </ol>
+        
+        <div class="modal-actions">
+          <button class="btn-secondary" onclick="closeModal()">取消</button>
+          <button class="btn-primary" id="upload-btn" onclick="confirmUpload()" disabled>📤 上传并分析</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 模块数据
+    const moduleData = {
+      market: {
+        title: '市场选款智能体矩阵',
+        desc: '基于淘宝天猫生意参谋数据，深度分析市场趋势、竞争格局与机会赛道',
+        agents: [
+          {
+            id: 'blue-ocean',
+            icon: '🌊',
+            bgColor: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)',
+            name: '蓝海探测智能体',
+            desc: '连续4周监测三级类目商品排行榜，利用算法识别有爆发潜力的蓝海商品，快速定位市场机会。'
+          },
+          {
+            id: 'keyword-demand',
+            icon: '🔑',
+            bgColor: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)',
+            name: '关键词需求分析智能体',
+            desc: '分析关键词的八大核心需求维度，洞察用户真实搜索意图与潜在需求。'
+          },
+          {
+            id: 'keyword-insight',
+            icon: '💡',
+            bgColor: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)',
+            name: '关键词洞察智能体',
+            desc: '四大榜单智能归类：行业必争搜索词、供给不足蓝海词、小众高意向蓝海词、新兴需求词。'
+          }
+        ],
+        sop: [
+          { step: 1, title: '数据获取', desc: '登录生意参谋-市场-市场排行，选择目标三级类目，进入商品排行榜并开启趋势分析，连续采集4周数据。', tags: ['生意参谋', '商品排行榜', '趋势分析'] },
+          { step: 2, title: '数据导出', desc: '安装「观数」插件(guanshu.top)，使用插件导出生意参谋数据为Excel表格格式，便于后续分析。', tags: ['观数插件', 'Excel导出'] },
+          { step: 3, title: '上传分析', desc: '将导出的表格上传至蓝海探测智能体系统，系统自动生成四大榜单的详细报告，并附智能洞察分析。', tags: ['智能分析', '自动报告'] },
+          { step: 4, title: '决策应用', desc: '结合报告解读指南，深入理解每个榜单的商业价值，应用于选品、运营、营销决策。', tags: ['选品决策', '运营策略'] }
+        ],
+        rankings: [
+          { icon: '📈', bg: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)', title: '增长潜力榜', desc: '发现快速上升的商品，识别具有爆发潜力的蓝海赛道', weights: ['排名趋势 50%', '交易增长 30%', '流量增长 20%'] },
+          { icon: '🏆', bg: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', title: '综合实力榜', desc: '全面评估商品的各项实力指标，找到稳健型机会', weights: ['综合排名 40%', '交易 35%', '流量 25%'] },
+          { icon: '⭐', bg: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)', title: '头部精选榜', desc: '通过分位数分层快速筛选头部优质商品', weights: ['分位数分层', '快速筛选'] },
+          { icon: '🎯', bg: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)', title: '稳定表现榜', desc: '识别长期稳健的潜力商品，适合追求稳定增长的商家', weights: ['数据完整 20%', '稳定性 40%', '平均表现 40%'] }
+        ],
+        keywordRankings: [
+          { icon: '⚔️', bg: 'linear-gradient(135deg, #ef4444 0%, #f97316 100%)', title: '行业必争搜索词榜', desc: '识别竞争激烈但流量巨大的核心关键词，兵家必争之地' },
+          { icon: '🌊', bg: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)', title: '供给不足蓝海词榜', desc: '发现搜索需求旺盛但商品供给相对不足的蓝海机会' },
+          { icon: '💎', bg: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', title: '小众高意向蓝海词榜', desc: '挖掘细分领域中转化率高的精准长尾词，低竞争高转化' },
+          { icon: '🚀', bg: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)', title: '新兴需求搜索词榜', desc: '捕捉新兴搜索趋势和用户需求变化，先发制人' }
+        ]
+      },
+      research: {
+        title: '需求调研智能体矩阵',
+        desc: '深度洞察用户核心诉求，分析用户搜索行为和购买决策链路',
+        agents: [
+          { id: 'user-profile', icon: '👤', bgColor: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)', name: '用户画像分析智能体', desc: '基于搜索和购买数据，构建精准用户画像，识别核心用户群体特征与偏好。' },
+          { id: 'demand-analysis', icon: '🎯', bgColor: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)', name: '需求挖掘智能体', desc: '通过语义分析和行为数据挖掘，识别用户真实需求与潜在痛点。' },
+          { id: 'satisfaction', icon: '⭐', bgColor: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)', name: '满意度调研智能体', desc: '分析用户评价和反馈，量化产品满意度维度，发现改进机会。' }
+        ],
+        sop: [
+          { step: 1, title: '数据采集', desc: '收集目标用户群体的搜索关键词、浏览记录、购买数据和评价内容。', tags: ['搜索数据', '行为数据', '评价数据'] },
+          { step: 2, title: '画像构建', desc: '通过智能体分析，建立用户分群模型，识别高价值用户群体的特征标签。', tags: ['用户分群', '特征标签'] },
+          { step: 3, title: '需求洞察', desc: '深度分析用户搜索意图和评价内容，提取核心需求点和痛点问题。', tags: ['意图分析', '痛点挖掘'] },
+          { step: 4, title: '策略输出', desc: '基于调研结果，生成产品优化建议和营销策略方案。', tags: ['优化建议', '营销策略'] }
+        ]
+      },
+      visual: {
+        title: '视觉营销智能体矩阵',
+        desc: '智能生成高转化视觉内容，覆盖主图、详情页、短视频等全场景',
+        agents: [
+          { id: 'main-image', icon: '🖼️', bgColor: 'linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%)', name: '主图设计智能体', desc: '基于产品卖点和用户需求，智能生成高点击率主图设计方案和卖点文案。' },
+          { id: 'detail-page', icon: '📄', bgColor: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', name: '详情页优化智能体', desc: '自动生成详情页结构和文案，优化用户决策链路，提升页面停留时长。' },
+          { id: 'video-script', icon: '🎬', bgColor: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)', name: '视频脚本智能体', desc: '生成短视频、直播脚本，覆盖产品展示、卖点讲解、促单话术全流程。' }
+        ],
+        sop: [
+          { step: 1, title: '卖点提炼', desc: '分析产品核心卖点和用户关注点，提炼差异化竞争优势和情感共鸣点。', tags: ['卖点提炼', '差异化'] },
+          { step: 2, title: '内容生成', desc: '智能体根据卖点和模板，批量生成主图、详情页、视频脚本等多种内容形式。', tags: ['批量生成', '多形式'] },
+          { step: 3, title: '效果预测', desc: '基于历史数据和AI模型，预测各方案的点击率和转化率表现。', tags: ['效果预测', 'CTR/CVR'] },
+          { step: 4, title: 'A/B测试', desc: '自动生成多版本方案，支持快速测试迭代，持续优化视觉表现。', tags: ['A/B测试', '持续优化'] }
+        ]
+      },
+      operations: {
+        title: '日常运营智能体矩阵',
+        desc: '优化全域运营及推广策略，实现从洞察到执行再到优化的完整闭环',
+        agents: [
+          { id: 'promotion', icon: '📢', bgColor: 'linear-gradient(135deg, #10b981 0%, #06b6d4 100%)', name: '推广策略智能体', desc: '智能制定直通车、万相台等投放策略，优化关键词出价和人群定向。' },
+          { id: 'activity', icon: '🎉', bgColor: 'linear-gradient(135deg, #f59e0b 0%, #f97316 100%)', name: '活动策划智能体', desc: '策划大促活动方案，设计活动节奏、优惠力度和传播策略。' },
+          { id: 'customer-service', icon: '💬', bgColor: 'linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%)', name: '客服话术智能体', desc: '生成售前咨询、售中跟进、售后服务全链路话术，提升客服效率和满意度。' }
+        ],
+        sop: [
+          { step: 1, title: '数据分析', desc: '分析店铺历史运营数据、竞品数据和行业趋势，识别优化机会点。', tags: ['数据分析', '趋势洞察'] },
+          { step: 2, title: '策略制定', desc: '基于数据分析结果，智能生成推广计划、活动方案和运营策略。', tags: ['策略制定', '智能推荐'] },
+          { step: 3, title: '执行落地', desc: '一键生成可执行的运营动作清单，支持快速导入到各平台后台。', tags: ['执行清单', '快速落地'] },
+          { step: 4, title: '效果复盘', desc: '自动追踪执行效果，生成复盘报告和优化建议，形成闭环迭代。', tags: ['效果追踪', '复盘迭代'] }
+        ]
+      }
+    };
+
+    let currentModule = null;
+    let activeAgent = null;
+
+    // Tab切换
+    document.querySelectorAll('.nav-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        
+        const tabId = tab.dataset.tab;
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        
+        if (tabId === 'home') {
+          document.getElementById('home').classList.remove('hidden');
+        } else {
+          renderModule(tabId);
+          document.getElementById(tabId).classList.remove('hidden');
+        }
+      });
+    });
+
+    // 点击模块卡片
+    document.querySelectorAll('.module-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const moduleId = card.dataset.module;
+        document.querySelector(`[data-tab="${moduleId}"]`).click();
+      });
+    });
+
+    // 事件委托 - 处理上传数据文件按钮
+    document.addEventListener('click', function(e) {
+      // 处理 "上传数据文件" 按钮
+      const uploadBtn = e.target.closest('.btn-secondary');
+      if (uploadBtn && uploadBtn.textContent.includes('上传数据文件')) {
+        showModal();
+      }
+    });
+
+    // 渲染模块详情
+    function renderModule(moduleId) {
+      const data = moduleData[moduleId];
+      if (!data) return;
+      
+      currentModule = data;
+      const container = document.getElementById(moduleId);
+      
+      let html = `
+        <div class="module-detail fade-in">
+          <div class="detail-header">
+            <div>
+              <h2 class="detail-title">${data.title}</h2>
+              <p class="detail-desc">${data.desc}</p>
+            </div>
+            <button class="back-btn" onclick="goHome()">← 返回首页</button>
+          </div>
+
+          <section>
+            <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px;">🧠 智能体矩阵</h3>
+            <div class="agent-grid" id="agent-list">
+            </div>
+          </section>
+
+          <section style="margin-top: 48px;">
+            <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px;">📋 SOP执行流程</h3>
+            <div class="sop-flow">
+              ${data.sop.map(step => `
+                <div class="sop-step">
+                  <div class="step-number">${step.step}</div>
+                  <div class="step-content">
+                    <h4>${step.title}</h4>
+                    <p>${step.desc}</p>
+                    <div class="step-tags">
+                      ${step.tags.map(tag => `<span>${tag}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+      `;
+
+      // 市场选款模块显示四大榜单
+      if (moduleId === 'market') {
+        html += `
+          <section style="margin-top: 48px;">
+            <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px;">📊 四大榜单分析体系</h3>
+            <div class="ranking-grid">
+              ${data.rankings.map(r => `
+                <div class="ranking-card">
+                  <div class="ranking-title">
+                    <div class="ranking-icon" style="background: ${r.bg};">${r.icon}</div>
+                    ${r.title}
+                  </div>
+                  <div class="ranking-desc">${r.desc}</div>
+                  <div class="ranking-weight">
+                    <div class="weight-label">权重配置</div>
+                    <div class="weight-tags">
+                      ${r.weights.map(w => `<span>${w}</span>`).join('')}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <section style="margin-top: 48px;">
+            <h3 style="font-size: 20px; font-weight: 600; margin-bottom: 24px;">🔑 关键词洞察四大榜单</h3>
+            <div class="ranking-grid">
+              ${data.keywordRankings.map(r => `
+                <div class="ranking-card">
+                  <div class="ranking-title">
+                    <div class="ranking-icon" style="background: ${r.bg};">${r.icon}</div>
+                    ${r.title}
+                  </div>
+                  <div class="ranking-desc">${r.desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      // 工作台
+      html += `
+        <section class="workspace-panel">
+          <div class="workspace-header">
+            <h3>🖥️ 智能工作台</h3>
+            <button class="back-btn" onclick="deactivateAgent()">切换智能体</button>
+          </div>
+          
+          <div id="workspace-content">
+            <div class="upload-area" onclick="showModal()">
+              <div class="upload-icon">📁</div>
+              <p>选择或拖拽文件到此处上传数据</p>
+              <p style="margin-top: 8px; font-size: 12px; color: var(--text-secondary);">
+                支持 Excel、CSV 格式
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+      `;
+
+      // 渲染主要内容
+      container.innerHTML = html;
+      
+      // 渲染智能体列表
+      const agentList = document.getElementById('agent-list');
+      if (agentList) {
+        let cardsHtml = '';
+        for (let i = 0; i < data.agents.length; i++) {
+          const agent = data.agents[i];
+          cardsHtml += '<div class="agent-card">' +
+            '<div class="agent-icon" style="background: ' + agent.bgColor + ';">' + agent.icon + '</div>' +
+            '<div class="agent-name">' + agent.name + '</div>' +
+            '<div class="agent-desc">' + agent.desc + '</div>' +
+            '<button class="agent-btn" onclick="activateAgent(\'' + agent.id + '\')">立即使用 →</button>' +
+            '</div>';
+        }
+        agentList.innerHTML = cardsHtml;
+      } else {
+        console.error('agent-list element not found');
+      }
+    }
+
+    // 激活智能体
+    function activateAgent(agentId) {
+      console.log('activateAgent called with:', agentId);
+      console.log('currentModule:', currentModule);
+      
+      const agent = currentModule ? currentModule.agents.find(a => a.id === agentId) : null;
+      if (!agent) {
+        console.error('Agent not found!');
+        alert('智能体未找到，请确保已进入模块详情页');
+        return;
+      }
+      
+      activeAgent = agent;
+      const workspace = document.getElementById('workspace-content');
+      
+      if (!workspace) {
+        console.error('workspace-content element not found!');
+        alert('工作台区域未找到');
+        return;
+      }
+      
+      // 根据不同智能体生成不同的工作台界面
+      let workspaceForm = '';
+      
+      if (agentId === 'blue-ocean' || agentId === 'keyword-demand' || agentId === 'keyword-insight') {
+        // 市场选款智能体 - 上传生意参谋数据
+        workspaceForm = `
+          <div class="workspace-form">
+            <div class="form-group">
+              <label>输入类目/关键词</label>
+              <input type="text" id="input-category" placeholder="例如：连衣裙、三级类目名称">
+            </div>
+            <div class="form-group">
+              <label>数据时间范围</label>
+              <select id="input-time">
+                <option value="7d">最近7天</option>
+                <option value="30d" selected>最近30天</option>
+                <option value="90d">最近90天</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="startAnalysis()">🚀 开始分析</button>
+              <button class="btn-secondary" onclick="showModal()">📁 上传数据文件</button>
+            </div>
+          </div>`;
+      } else if (agentId === 'user-profile' || agentId === 'demand-analysis' || agentId === 'satisfaction') {
+        // 需求调研智能体 - 输入用户/需求信息
+        workspaceForm = `
+          <div class="workspace-form">
+            <div class="form-group">
+              <label>目标用户群体</label>
+              <input type="text" id="input-user" placeholder="例如：25-35岁都市女性">
+            </div>
+            <div class="form-group">
+              <label>分析维度</label>
+              <select id="input-dimension">
+                <option value="behavior">用户行为分析</option>
+                <option value="need" selected>需求挖掘分析</option>
+                <option value="feedback">满意度分析</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="startAnalysis()">🔍 开始调研</button>
+              <button class="btn-secondary" onclick="showModal()">📁 导入用户数据</button>
+            </div>
+          </div>`;
+      } else if (agentId === 'main-image' || agentId === 'detail-page' || agentId === 'video-script') {
+        // 视觉营销智能体 - 输入产品信息
+        workspaceForm = `
+          <div class="workspace-form">
+            <div class="form-group">
+              <label>产品名称</label>
+              <input type="text" id="input-product" placeholder="例如：2024新款韩版连衣裙">
+            </div>
+            <div class="form-group">
+              <label>核心卖点</label>
+              <textarea id="input-usp" rows="2" placeholder="描述产品的核心卖点和差异化优势"></textarea>
+            </div>
+            <div class="form-group">
+              <label>生成类型</label>
+              <select id="input-type">
+                <option value="main-image">主图设计</option>
+                <option value="detail-page">详情页文案</option>
+                <option value="video-script">视频脚本</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="startAnalysis()">🎨 开始生成</button>
+              <button class="btn-secondary" onclick="showModal()">📁 上传参考图片</button>
+            </div>
+          </div>`;
+      } else if (agentId === 'promotion' || agentId === 'activity' || agentId === 'customer-service') {
+        // 日常运营智能体 - 输入运营数据
+        workspaceForm = `
+          <div class="workspace-form">
+            <div class="form-group">
+              <label>店铺/商品名称</label>
+              <input type="text" id="input-shop" placeholder="例如：官方旗舰店-运动鞋">
+            </div>
+            <div class="form-group">
+              <label>运营目标</label>
+              <select id="input-goal">
+                <option value="promotion">推广策略优化</option>
+                <option value="activity">活动策划</option>
+                <option value="service">客服话术</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>预算范围</label>
+              <select id="input-budget">
+                <option value="low">5000以下</option>
+                <option value="medium" selected>5000-20000</option>
+                <option value="high">20000以上</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="startAnalysis()">📊 生成策略</button>
+              <button class="btn-secondary" onclick="showModal()">📁 导入运营数据</button>
+            </div>
+          </div>`;
+      } else {
+        // 默认表单
+        workspaceForm = `
+          <div class="workspace-form">
+            <div class="form-group">
+              <label>关键词/类目</label>
+              <input type="text" id="input-keyword" placeholder="输入关键词">
+            </div>
+            <div class="form-actions">
+              <button class="btn-primary" onclick="startAnalysis()">🚀 开始分析</button>
+              <button class="btn-secondary" onclick="showModal()">📁 上传数据</button>
+            </div>
+          </div>`;
+      }
+      
+      workspace.innerHTML = `
+        <div class="agent-workspace">
+          <div class="agent-workspace-header">
+            <div class="agent-workspace-icon" style="background: ${agent.bgColor};">${agent.icon}</div>
+            <div>
+              <h4>${agent.name}</h4>
+              <p style="font-size: 13px; color: var(--text-secondary);">${agent.desc}</p>
+            </div>
+          </div>
+          ${workspaceForm}
+          <div id="analysis-result" class="analysis-result"></div>
+        </div>
+      `;
+      
+      // 滚动到工作台
+      const panel = document.querySelector('.workspace-panel');
+      if (panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      
+      // 添加视觉反馈
+      workspace.style.background = 'rgba(99, 102, 241, 0.1)';
+      workspace.style.borderRadius = '16px';
+      workspace.style.transition = 'all 0.3s ease';
+      setTimeout(() => {
+        workspace.style.background = 'rgba(15, 23, 42, 0.5)';
+      }, 500);
+      
+      console.log('Agent activated successfully!');
+    }
+
+    // 取消激活智能体
+    function deactivateAgent() {
+      console.log('deactivateAgent called');
+      activeAgent = null;
+      const workspace = document.getElementById('workspace-content');
+      workspace.innerHTML = `
+        <div class="upload-area" onclick="showModal()">
+          <div class="upload-icon">📁</div>
+          <p>选择或拖拽文件到此处上传数据</p>
+          <p style="margin-top: 8px; font-size: 12px; color: var(--text-secondary);">
+            支持 Excel、CSV 格式
+          </p>
+        </div>
+      `;
+      document.getElementById('analysis-result').innerHTML = '';
+    }
+
+    // 开始分析
+    function startAnalysis() {
+      const agentId = activeAgent ? activeAgent.id : '';
+      
+      let inputValue = '';
+      let resultContent = '';
+      
+      // 根据不同智能体获取输入并生成结果
+      if (agentId === 'blue-ocean' || agentId === 'keyword-demand' || agentId === 'keyword-insight') {
+        // 市场选款
+        inputValue = document.getElementById('input-category')?.value;
+        if (!inputValue) {
+          alert('请输入类目/关键词');
+          return;
+        }
+        resultContent = `
+          <h4 style="margin-bottom: 16px;">📊 蓝海探测分析结果</h4>
+          <div class="result-grid">
+            <div class="result-card green">
+              <div class="result-value">12</div>
+              <div class="result-label">发现蓝海商品</div>
+            </div>
+            <div class="result-card blue">
+              <div class="result-value">85%</div>
+              <div class="result-label">增长潜力指数</div>
+            </div>
+            <div class="result-card orange">
+              <div class="result-value">3</div>
+              <div class="result-label">推荐重点关注</div>
+            </div>
+            <div class="result-card pink">
+              <div class="result-value">高</div>
+              <div class="result-label">市场机会等级</div>
+            </div>
+          </div>
+          <div class="insight-box">
+            <h5>💡 智能洞察</h5>
+            <p>
+              根据4周数据分析，该类目呈现以下趋势：<br>
+              1. 搜索热度持续上升，但供给商家增长缓慢<br>
+              2. 价格带集中在 ¥89-¥159，存在中高端机会<br>
+              3. 款式创新类商品增长显著，建议关注差异化设计
+            </p>
+          </div>`;
+      } else if (agentId === 'user-profile' || agentId === 'demand-analysis' || agentId === 'satisfaction') {
+        // 需求调研
+        inputValue = document.getElementById('input-user')?.value;
+        const dimension = document.getElementById('input-dimension')?.value || 'need';
+        if (!inputValue) {
+          alert('请输入目标用户群体');
+          return;
+        }
+        resultContent = `
+          <h4 style="margin-bottom: 16px;">👤 用户画像分析结果</h4>
+          <div class="result-grid">
+            <div class="result-card green">
+              <div class="result-value">68%</div>
+              <div class="result-label">25-35岁占比</div>
+            </div>
+            <div class="result-card blue">
+              <div class="result-value">¥156</div>
+              <div class="result-label">平均客单价</div>
+            </div>
+            <div class="result-card orange">
+              <div class="result-value">4.8</div>
+              <div class="result-label">平均评分</div>
+            </div>
+            <div class="result-card pink">
+              <div class="result-value">72%</div>
+              <div class="result-label">复购意愿</div>
+            </div>
+          </div>
+          <div class="insight-box">
+            <h5>💡 用户洞察</h5>
+            <p>
+              核心用户特征：<br>
+              1. 主要为都市白领，注重品质和颜值<br>
+              2. 购买决策受评价和种草内容影响大<br>
+              3. 对新品有强烈尝试欲望，接受溢价能力高
+            </p>
+          </div>`;
+      } else if (agentId === 'main-image' || agentId === 'detail-page' || agentId === 'video-script') {
+        // 视觉营销
+        inputValue = document.getElementById('input-product')?.value;
+        const usp = document.getElementById('input-usp')?.value || '';
+        const type = document.getElementById('input-type')?.value || 'main-image';
+        if (!inputValue) {
+          alert('请输入产品名称');
+          return;
+        }
+        const typeLabel = type === 'main-image' ? '主图' : type === 'detail-page' ? '详情页' : '视频脚本';
+        resultContent = `
+          <h4 style="margin-bottom: 16px;">🎨 ${typeLabel}设计方案</h4>
+          <div class="result-grid">
+            <div class="result-card green">
+              <div class="result-value">A+</div>
+              <div class="result-label">点击率预测</div>
+            </div>
+            <div class="result-card blue">
+              <div class="result-value">8.5%</div>
+              <div class="result-label">转化率预估</div>
+            </div>
+            <div class="result-card orange">
+              <div class="result-value">3</div>
+              <div class="result-label">推荐方案数</div>
+            </div>
+            <div class="result-card pink">
+              <div class="result-value">高</div>
+              <div class="result-label">差异化程度</div>
+            </div>
+          </div>
+          <div class="insight-box">
+            <h5>💡 设计建议</h5>
+            <p>
+              基于产品特点，推荐以下视觉策略：<br>
+              1. 主色调采用莫兰迪色系，传递高级感<br>
+              2. 卖点文案突出"${usp || '核心卖点'}"，配合场景图<br>
+              3. 视频前3秒展示产品使用场景，吸引停留
+            </p>
+          </div>`;
+      } else if (agentId === 'promotion' || agentId === 'activity' || agentId === 'customer-service') {
+        // 日常运营
+        inputValue = document.getElementById('input-shop')?.value;
+        const goal = document.getElementById('input-goal')?.value || 'promotion';
+        const budget = document.getElementById('input-budget')?.value || 'medium';
+        if (!inputValue) {
+          alert('请输入店铺/商品名称');
+          return;
+        }
+        const goalLabel = goal === 'promotion' ? '推广策略' : goal === 'activity' ? '活动方案' : '客服话术';
+        const budgetLabel = budget === 'low' ? '5000以下' : budget === 'medium' ? '5000-20000' : '20000以上';
+        resultContent = `
+          <h4 style="margin-bottom: 16px;">📊 ${goalLabel}建议</h4>
+          <div class="result-grid">
+            <div class="result-card green">
+              <div class="result-value">${budgetLabel}</div>
+              <div class="result-label">建议预算</div>
+            </div>
+            <div class="result-card blue">
+              <div class="result-value">15</div>
+              <div class="result-label">关键词数量</div>
+            </div>
+            <div class="result-card orange">
+              <div class="result-value">3.2</div>
+              <div class="result-label">预估ROI</div>
+            </div>
+            <div class="result-card pink">
+              <div class="result-value">精细化</div>
+              <div class="result-label">投放模式</div>
+            </div>
+          </div>
+          <div class="insight-box">
+            <h5>💡 运营建议</h5>
+            <p>
+              基于数据分析，推荐以下策略：<br>
+              1. 重点投放时间：晚8-10点流量高峰时段<br>
+              2. 人群定向：25-35岁，追求品质消费群体<br>
+              3. 创意素材：A/B测试多版本，持续优化
+            </p>
+          </div>`;
+      } else {
+        alert('请输入关键词');
+        return;
+      }
+      
+      const resultDiv = document.getElementById('analysis-result');
+      resultDiv.innerHTML = '<p style="color: var(--text-secondary);">分析任务已提交，请等待处理...</p>';
+      
+      setTimeout(() => {
+        resultDiv.innerHTML = resultContent;
+      }, 1500);
+    }
+
+    // 返回首页
+    function goHome() {
+      document.querySelector('[data-tab="home"]').click();
+    }
+
+    // 弹窗
+    function showModal() {
+      document.getElementById('modal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.add('hidden');
+    }
+
+    // 文件上传相关
+    let selectedFileData = null;
+    
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        processFile(file);
+      }
+    }
+    
+    function processFile(file) {
+      const validTypes = ['application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.ms-excel', 'text/csv'];
+      const extension = file.name.split('.').pop().toLowerCase();
+      
+      if (!['xlsx', 'xls', 'csv'].includes(extension)) {
+        alert('请上传 Excel 或 CSV 格式的文件！');
+        return;
+      }
+      
+      selectedFileData = file;
+      
+      // 显示已选择文件
+      document.getElementById('selected-file').classList.remove('hidden');
+      document.getElementById('file-name').textContent = file.name;
+      document.getElementById('upload-btn').disabled = false;
+      
+      // 读取文件内容预览
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        console.log('文件已读取:', file.name);
+      };
+      reader.readAsText(file);
+    }
+    
+    function clearFile() {
+      selectedFileData = null;
+      document.getElementById('file-input').value = '';
+      document.getElementById('selected-file').classList.add('hidden');
+      document.getElementById('upload-btn').disabled = true;
+    }
+    
+    function confirmUpload() {
+      if (!selectedFileData) {
+        alert('请先选择文件！');
+        return;
+      }
+      
+      closeModal();
+      
+      // 显示上传成功提示
+      const workspace = document.getElementById('workspace-content');
+      workspace.innerHTML = `
+        <div class="agent-workspace">
+          <div style="text-align: center; padding: 40px;">
+            <div style="font-size: 48px; margin-bottom: 16px;">✅</div>
+            <h4>文件上传成功！</h4>
+            <p style="color: var(--text-secondary); margin-top: 8px;">
+              已加载文件：${selectedFileData.name}<br>
+              正在准备分析...
+            </p>
+            <div style="margin-top: 20px;">
+              <div class="loading-dots">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      
+      // 模拟分析
+      setTimeout(() => {
+        startAnalysis();
+      }, 2000);
+    }
+
+    // 拖拽上传支持
+    const dropZone = document.getElementById('drop-zone');
+    if (dropZone) {
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dragover');
+      });
+      
+      dropZone.addEventListener('dragleave', () => {
+        dropZone.classList.remove('dragover');
+      });
+      
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dragover');
+        const file = e.dataTransfer.files[0];
+        if (file) {
+          processFile(file);
+        }
+      });
+    }
+
+    function goToGuide() {
+      window.open('https://vcn266wfz98t.feishu.cn/wiki/BF3bwQAPRiLGSRkuHh7cxXj5nab', '_blank');
+    }
+
+    // 点击弹窗背景关闭
+    document.getElementById('modal').addEventListener('click', (e) => {
+      if (e.target.id === 'modal') {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
